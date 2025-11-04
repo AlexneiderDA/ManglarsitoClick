@@ -1,0 +1,338 @@
+/* ===== BASE GENERAL ===== */
+#credits-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(135, 206, 235, 0.95);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.credits-container {
+  background: linear-gradient(135deg, #87ceeb 0%, #b0e0e6 100%);
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  max-height: 90vh;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* ===== TEXTOS ===== */
+.credits-title {
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.credits-subtitle {
+  font-size: clamp(20px, 4vw, 36px);
+  font-weight: bold;
+  color: #4caf50;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* ===== TARJETAS ===== */
+.credits-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.credit-card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  width: clamp(220px, 28%, 320px);
+  min-height: 320px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 3px solid;
+  perspective: 1000px; /* Necesario para el efecto 3D */
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+/* ===== EFECTO FLIP ===== */
+.credit-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.credit-card.xdevlab.flipped .credit-card-inner {
+  transform: rotateY(180deg);
+}
+
+.credit-card-front,
+.credit-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* Frente */
+.credit-card-front {
+  background: white;
+  padding: 15px;
+}
+
+/* Reverso */
+.credit-card-back {
+  background-color: white;
+  color: #333;
+  transform: rotateY(180deg);
+  padding: 15px;
+  text-align: left;
+}
+
+.card-back-content {
+  height: 100%;
+  overflow-y: auto;
+  font-family: sans-serif;
+}
+
+/* ===== DETALLES DE BACK ===== */
+.card-back-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.card-back-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #2E8B57;
+}
+
+.card-back-logo {
+  width: 40px;
+  height: auto;
+}
+
+.card-back-section {
+  margin-bottom: 8px;
+}
+
+.card-back-section p {
+  font-size: 10px;
+  line-height: 1.3;
+  margin: 0 0 8px 0;
+  color: #2E8B57;
+}
+
+.card-back-section p strong {
+  color: #000;
+}
+
+.card-back-divider {
+  border: none;
+  border-top: 2px solid #34bdeb;
+  margin: 5px 0;
+}
+
+.card-back-section h4 {
+  font-size: 11px;
+  font-weight: bold;
+  margin: 0 0 4px 0;
+  color: #000;
+}
+
+.card-back-list {
+  list-style-type: none;
+  padding-left: 10px;
+  margin: 0;
+  font-size: 10px;
+  color: #333;
+}
+
+.card-back-list li {
+  margin-bottom: 3px;
+  position: relative;
+}
+
+.card-back-list li::before {
+  content: '•';
+  position: absolute;
+  left: -10px;
+  color: #34bdeb;
+}
+
+/* ===== DIFERENCIAS DE COLOR POR INSTITUCIÓN ===== */
+.credit-card.ujat {
+  border-color: #00bfff;
+}
+
+.credit-card.dacyti {
+  border-color: #00ced1;
+}
+
+.credit-card.xdevlab {
+  border-color: #ffd700;
+}
+
+/* ===== LOGO Y TEXTO ===== */
+.credit-logo {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 15px;
+  background: #f0f0f0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #666;
+}
+
+.credit-institution {
+  font-size: 16px;
+  font-weight: bold;
+  color: #2e7d32;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.credit-acronym {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.credit-description {
+  font-size: 12px;
+  color: #4caf50;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* ===== ICONO DE GIRO ===== */
+.flip-indicator-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  z-index: 5;
+  color: rgba(0, 0, 0, 0.5);
+  animation: pulse-icon 2.5s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.flip-indicator-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes pulse-icon {
+  0% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.6; }
+}
+
+/* ===== BOTÓN DE CIERRE ===== */
+#close-credits-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  color: #333;
+  background: white;
+  border: none;
+  cursor: pointer;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+#close-credits-btn:hover {
+  background: #f0f0f0;
+}
+
+/* ===== MEDIA QUERIES ===== */
+
+/* Laptops pequeñas / tablets grandes */
+@media (max-width: 1024px) {
+  .credits-cards { gap: 16px; }
+  .credit-card { width: clamp(240px, 45%, 300px); }
+}
+
+/* Tablets y móviles horizontales */
+@media (max-width: 768px) {
+  .credits-container { padding: 20px 15px; }
+  .credits-cards {
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+  }
+  .credit-card {
+    flex: 0 0 80%;
+    max-width: 300px;
+    scroll-snap-align: center;
+  }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+  .credits-title { font-size: 24px; }
+  .credits-subtitle { font-size: 18px; }
+  .credits-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+  .credit-card {
+    width: 90%;
+    min-height: 280px;
+    padding: 15px;
+  }
+  .credit-card-inner {
+    height: auto;
+    min-height: 280px;
+  }
+  #close-credits-btn {
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+  }
+}

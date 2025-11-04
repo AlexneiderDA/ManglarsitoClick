@@ -1,0 +1,415 @@
+body {
+  background-image: url("./imagenes/fondomanglar.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.animal-container,
+.flora-container {
+  position: absolute;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.animal-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.animal-video:hover {
+  opacity: 0.9;
+}
+
+.animal-video.playing {
+  opacity: 1;
+}
+
+.animal-video::-webkit-media-controls {
+  display: none !important;
+}
+
+.animal-video::-webkit-media-controls-play-button {
+  display: none !important;
+}
+
+.animal-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+}
+
+.animal-video[poster].playing {
+  background: none;
+}
+
+.animal-video:focus {
+  outline: none;
+}
+
+.animal-image {
+  display: block;
+  width: 100%;
+  transition: transform 0.2s ease-in-out;
+}
+.animal-image:active {
+  transform: scale(1.1);
+}
+
+.flora-image {
+  display: block;
+  width: 100%;
+  transition: transform 0.2s ease-in-out;
+}
+.flora-image:active,
+.flora-image.clicked {
+  transform: scale(1.1);
+}
+
+.info-icon {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 30px;
+  z-index: 15;
+  cursor: pointer;
+}
+
+.info-box {
+  position: absolute;
+  width: 250px;
+  display: none;
+  z-index: 15;
+}
+.info-box img {
+  width: 100%;
+  height: auto;
+  opacity: 0.7;
+}
+
+#credits-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(135, 206, 235, 0.95);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.credits-container {
+  background: linear-gradient(135deg, #87ceeb 0%, #b0e0e6 100%);
+  width: 100%;
+  max-width: 1000px;
+  height: 90vh;
+  border-radius: 20px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+}
+
+.credits-title {
+  font-size: 48px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.credits-subtitle {
+  font-size: 36px;
+  font-weight: bold;
+  color: #4caf50;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.credits-cards {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: nowrap; 
+}
+
+.credit-card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  width: 220px; 
+  min-height: 340px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 3px solid;
+  perspective: 1000px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  position: relative; /* Necesario para posicionar el ícono */
+}
+
+.credit-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.credit-card.xdevlab.flipped .credit-card-inner {
+  transform: rotateY(180deg);
+}
+
+.credit-card-front,
+.credit-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.credit-card-back {
+  background-color: white;
+  color: #333;
+  transform: rotateY(180deg);
+  text-align: left;
+}
+
+.card-back-content {
+  height: 100%;
+  overflow-y: auto;
+  font-family: sans-serif;
+}
+
+.card-back-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.card-back-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #2E8B57;
+}
+
+.card-back-logo {
+  width: 40px;
+  height: auto;
+}
+
+.card-back-section {
+  margin-bottom: 8px;
+}
+
+.card-back-section p {
+  font-size: 10px;
+  line-height: 1.3;
+  margin: 0 0 8px 0;
+  color: #2E8B57;
+}
+
+.card-back-section p strong {
+    color: #000;
+}
+
+.card-back-divider {
+  border: none;
+  border-top: 2px solid #34bdeb;
+  margin: 5px 0;
+}
+
+.card-back-section h4 {
+  font-size: 11px;
+  font-weight: bold;
+  margin: 0 0 4px 0;
+  color: #000;
+}
+
+.card-back-list {
+  list-style-type: none;
+  padding-left: 10px;
+  margin: 0;
+  font-size: 10px;
+  color: #333;
+}
+
+.card-back-list li {
+  margin-bottom: 3px;
+  position: relative;
+}
+
+.card-back-list li::before {
+  content: '•';
+  position: absolute;
+  left: -10px;
+  color: #34bdeb;
+}
+
+
+.credit-card.ujat {
+  border-color: #00bfff;
+}
+
+.credit-card.dacyti {
+  border-color: #00ced1;
+}
+
+.credit-card.xdevlab {
+  border-color: #ffd700;
+}
+
+.credit-logo {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 15px;
+  background: #f0f0f0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #666;
+}
+
+.credit-institution {
+  font-size: 16px;
+  font-weight: bold;
+  color: #2e7d32;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.credit-acronym {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.credit-description {
+  font-size: 12px;
+  color: #4caf50;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+#credits-image {
+  display: none;
+}
+
+#close-credits-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 32px;
+  color: #333;
+  background: white;
+  border: none;
+  cursor: pointer;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  font-weight: bold;
+}
+
+#close-credits-btn:hover {
+  background: #f0f0f0;
+}
+
+@media (max-width: 768px) {
+  .credits-cards {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+  }
+
+  .credits-title {
+    font-size: 36px;
+  }
+
+  .credits-subtitle {
+    font-size: 28px;
+  }
+
+  .credit-card {
+    width: 180px;
+    max-width: none;
+    flex-shrink: 0;
+  }
+}
+
+.control-buttons-container {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 20;
+}
+.control-buttons-container button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* INICIO DE LA SECCIÓN MODIFICADA */
+.flip-indicator-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  z-index: 5;
+  color: rgba(0, 0, 0, 0.5);
+  animation: pulse-icon 2.5s infinite ease-in-out;
+  pointer-events: none; /* Evita que el ícono interfiera con el clic */
+}
+
+.flip-indicator-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes pulse-icon {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+/* FIN DE LA SECCIÓN MODIFICADA */
